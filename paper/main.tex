@@ -1,0 +1,330 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.6cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\G}{\mathcal G}\newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}\newcommand{\R}{\mathbb R}
+\newcommand{\rk}{\operatorname{rank}}\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\T}[3]{[#1\,#2\,#3]}
+\title{The smallest gauge algebra rank on five attractive K3 surfaces:\\ four entries of a table of K3$\times$K3 flux vacua settled}
+\author{Arhan Canli\\[2pt]\small Quantavane\\\small\texttt{arhan@quantavane.com}}
+\date{Preprint, version 1.0, December 2026}
+\begin{document}
+\maketitle\sloppy
+
+\begin{abstract}
+For F-theory flux vacua on K3$\times$K3 with all complex structure moduli stabilised, Braun, Fraiman, Gra\~na, L\"ust and Parra de Freitas
+listed the smallest rank of the non-abelian gauge algebra for every attractive K3 surface that occurs up to tadpole charge 30 (table 3 of
+arXiv:2304.06751). Five entries were left as ranges: $\T777$ between 1 and 6, $\T888$ between 1 and 4, $\T999$ between 1 and 5,
+$\T844$ between 1 and 10, and $\T822$ at most 13. Each entry is the least rank of the root sublattice over a genus of even positive
+definite lattices of rank 18. We prove that the entries for $\T888$ and $\T999$ are 4, the entry for $\T777$ is 6 and the entry for $\T844$ is 8,
+so the published upper bound for $\T777$ is sharp. For the last one we prove $6\le\T822\le12$. The upper bounds come from explicit
+lattices. The lower bounds come from gluing to a fixed lattice of rank 6 inside a Niemeier lattice, an identity for the roots of a
+Niemeier lattice, linear programming certificates in exact arithmetic, and a finite case analysis. All computer steps are exact and are
+repeated by short programs that use only the Python standard library.
+\end{abstract}
+
+\noindent\textbf{Status.} Proved. Every computer step was carried out by at least two independent programs and the arguments were checked
+internally. Only one set of programs is part of this release; the second implementations are not. Not peer reviewed.
+
+\section{The table and what was open}
+In \cite{BFGLP} M-theory and F-theory are compactified on $S_1\times S_2$, a product of two attractive K3 surfaces, with a four-form flux that
+fixes all complex structure moduli. An attractive K3 surface $S$ is determined by its transcendental lattice $T_S$, an even positive definite
+lattice of rank 2, written $[a\,b\,c]$ for the Gram matrix
+\begin{equation}\label{abc}\begin{pmatrix}2a&b\\ b&2c\end{pmatrix},\qquad \det T_S=4ac-b^2\end{equation}
+(\cite[(2.25), (2.26)]{BFGLP}; every such lattice occurs \cite{SI}). The fluxes always lift to F-theory, so any Jacobian elliptic fibration of
+$S=S_1$ may be chosen. Its frame lattice $W$ is defined by $\mathrm{Pic}(S)=U\oplus W$ \cite[(2.51)]{BFGLP}, and the non-abelian gauge
+algebra is given by the root sublattice $W_{\rm root}$, the sublattice spanned by the vectors of norm $-2$ \cite[(2.18)]{BFGLP}. Table 3 of \cite{BFGLP} is titled
+``Smallest rank for the $W_{\rm root}$ for the attractive K3 surfaces with $N_{\rm flux}\le30$, labeled by $T_S$. We give higher bounds for the
+cases that we have not explored exhaustively.'' The tadpole bound enters only through the list of $T_S$ that occur; the entry depends on $T_S$
+alone. Five entries are not exact (we read them from the PDF of \cite{BFGLP}):
+\[\begin{array}{lccccc}
+T_S&\T844&\T777&\T888&\T999&\T822\\ \det T_S&112&147&192&243&60\\ \text{printed}&1\le r\le10&1\le r\le6&1\le r\le4&1\le r\le5&\le13
+\end{array}\]
+The lower bounds 1 come from the second algorithm of \cite[Section 3.2.2]{BFGLP}, applied there to $\T777$ and $\T888$ and in
+\cite[Section 3.3]{BFGLP} to $\T999$ and $\T844$; it shows that no frame lattice is free of roots. The
+case $\T822$ was not studied further \cite[Section 3.3]{BFGLP}.
+
+\section{The entries as a lattice problem}
+In \cite{BFGLP} the frame lattice $W$ has signature $(0,18)$, and $q(W)=q(\mathrm{Pic}(S))=-q(T_S)$, where $q$ denotes the discriminant
+quadratic form. From now on we write $W$ for the \emph{positive definite} lattice $W(-1)$. Then $W$ is even, of rank 18, and
+\[q_W\cong+q_{T_S}.\]
+The sign matters: for the five lattices $T_S$ above, $q_{T_S}$ is not isomorphic to $-q_{T_S}$ (the programs check that there is no
+isometry between $q_{T_S}$ and $-q_{T_S}$, see Section \ref{sec:lower}).
+
+Let $\G(T_S)$ be the genus of even positive definite lattices of rank 18 with discriminant form isomorphic to $q_{T_S}$. Every frame lattice
+lies in $\G(T_S)$. Conversely, for $W\in\G(T_S)$ the lattice $U\oplus W(-1)$ is even, indefinite, of signature $(1,19)$ and discriminant form
+$-q_{T_S}$, whose group has at most two generators. Its rank is $20\ge 2+2$, so it is unique in its genus \cite[Cor.\ 1.13.3]{Nik} and is
+isometric to $\mathrm{Pic}(S)$. The copy of $U$ gives a Jacobian elliptic fibration whose frame lattice is $W(-1)$: an elliptic fibration on $S$ is specified by a
+primitive embedding $U\hookrightarrow\mathrm{Pic}(S)$ \cite[Section 2.3]{BFGLP}. In detail, let $e,f$ span $U$ with $e^2=f^2=0$, $e\cdot f=1$. An
+element $g$ of $\pm$ the Weyl group of the $(-2)$-classes moves $e$ to a nef class $F$, the class of a fibre, and $g(f)\cdot F=1$. For any $D$ with
+$D\cdot F=1$ the lattice $\langle F,D\rangle^\perp$ is isometric to $F^\perp/\Z F$, and on a K3 surface a fibration with such a $D$ has a section; so
+the frame lattice $F^\perp/\Z F$ is isometric to $g(U)^\perp\cong W(-1)$.
+Hence the entry of table 3 is
+\[m(T_S)=\min_{W\in\G(T_S)}\rk W_{\rm root},\]
+where $W_{\rm root}$ is spanned by the roots of $W$, its vectors of norm 2. We write $\Phi(L)$ for the set of roots of a lattice $L$.
+
+\section{Upper bounds}
+\begin{proposition}\label{upper} There are lattices $W\in\G(T_S)$ with the following root systems:
+\[\T777:\ 3A_2,\qquad \T888:\ 2A_2,\qquad \T999:\ 2A_2,\qquad \T844:\ 4A_1+2A_2,\qquad \T822:\ 4A_1+4A_2.\]
+Hence $m\le6,\,4,\,4,\,8,\,12$ respectively.\end{proposition}
+The Gram matrices are in the files \texttt{programs/data/W\_a\_b\_c.txt}. They were found by random walks through Kneser $p$-neighbours
+\cite{Kne} in $\G(T_S)$, starting from $T_S\oplus E_8\oplus E_8$, with a preference for few roots. A $p$-neighbour with $p\nmid\det T_S$
+stays in the genus. The proof of Proposition \ref{upper} is the lattices themselves. For each of them two independent programs checked: the
+matrix is symmetric with even diagonal; it is positive definite (all 18 leading principal minors are positive); its determinant is
+$4ac-b^2$; there is an explicit isomorphism from $(A_{T_S},q_{T_S})$ to $(A_W,q_W)$, checked on every element of the group; all vectors of
+norm 2 are enumerated exactly; and the rank and type of their span are as stated. The discriminant groups are
+$\Z/7\times\Z/21$, $\Z/8\times\Z/24$, $\Z/9\times\Z/27$, $\Z/4\times\Z/28$ and $\Z/2\times\Z/30$, and the numbers of roots are $18,12,12,20,32$.
+
+Three of the bounds are new: $\T999$ from 5 to 4, $\T844$ from 10 to 8 and $\T822$ from 13 to 12. The bounds for $\T777$ and $\T888$ equal
+the published ones.
+
+\textbf{Controls.} The same search, run on entries that \cite{BFGLP} computed exhaustively, finds lattices that attain the printed values and
+never goes below them: $\T707$: $6A_1$ (rank 6), $\T666$: $4A_2$ (8), $\T424$: $A_1+A_2+2A_4$ (11), $\T505$: $2A_1+2A_2+A_3$ (9), and a
+lattice without roots for $\T{10}{10}{10}$ (0). These lattices are also checked by the programs.
+
+\section{Lower bounds}\label{sec:lower}
+\subsection{The general method}
+\textbf{The lattice $T_0$.} For each entry we fix an even positive definite lattice $T_0$ of rank 6 with $q_{T_0}\cong-q_{T_S}$, with basis
+$t_1,\dots,t_6$ and Gram matrix $G_0$ (rows separated by semicolons):
+{\scriptsize\setlength{\arraycolsep}{2pt}\[\begin{array}{ll}
+\T888:&(2,-1,-1,-1,-1,1;\, -1,2,0,1,1,0;\, -1,0,4,2,0,-1;\, -1,1,2,4,1,-1;\, -1,1,0,1,4,-2;\, 1,0,-1,-1,-2,4)\\
+\T999:&(2,-1,1,1,0,0;\, -1,2,-1,-1,0,0;\, 1,-1,4,-1,0,1;\, 1,-1,-1,4,1,0;\, 0,0,0,1,4,2;\, 0,0,1,0,2,4)\\
+\T777:&(2,-1,1,-1,-1,-1;\, -1,2,-1,0,0,1;\, 1,-1,4,-2,1,0;\, -1,0,-2,4,0,1;\, -1,0,1,0,4,2;\, -1,1,0,1,2,4)\\
+\T844:&(2,1,0,-1,-1,1;\, 1,2,0,0,-1,1;\, 0,0,2,-1,-1,-1;\, -1,0,-1,4,2,0;\, -1,-1,-1,2,4,0;\, 1,1,-1,0,0,4)\\
+\T822:&(2,1,0,0,-1,-1;\, 1,2,0,0,0,-1;\, 0,0,2,1,1,-1;\, 0,0,1,2,0,0;\, -1,0,1,0,4,-1;\, -1,-1,-1,0,-1,4)
+\end{array}\]}
+The programs count the anti-isometries $A_{T_S}\to A_{T_0}$ (maps with $q_{T_0}(\phi x)=-q_{T_S}(x)$): there are $48,36,24,8,8$ of them, and no
+isometry. The root systems of $T_0$ are $A_2,A_2,A_2,A_1+A_2,2A_2$, with $r_0=|\Phi(T_0)|=6,6,6,8,12$. One starts from the orthogonal complement
+of $T_S$ in $E_8$ \cite[(2.52)]{BFGLP}; each $T_0$ above was chosen in its genus (by a $p$-neighbour walk) to make the bounds below strong.
+
+\textbf{Gluing.} Let $W\in\G(T_S)$. Then $q_W\cong-q_{T_0}$, so there is an anti-isometry $\gamma\colon A_W\to A_{T_0}$, and
+$N=\{(x,y)\in W^*\oplus T_0^*:\gamma(x+W)=y+T_0\}$ is an even unimodular positive definite lattice of rank 24 \cite[Prop.\ 1.6.1]{Nik}, a
+Niemeier lattice. The graph of $\gamma$ meets $A_W$ and $A_{T_0}$ only in $0$, so $W$ and $T_0$ are primitive in $N$ and $W=T_0^\perp$,
+$T_0=W^\perp$. Hence $\Phi(W)=\{\alpha\in\Phi(N):\alpha\perp T_0\}$. This is the Kneser--Nishiyama method \cite{Nis}, \cite[Section 2.7]{BFGLP};
+here it is used in the converse direction: one fixed $T_0$, and every $W$ in the genus arises in some $N$. No list of embeddings is needed.
+
+\textbf{Which Niemeier lattices.} The roots of $T_0$ are roots of $N$, so $N$ is not the Leech lattice. Each $T_0$ contains two roots with
+product $-1$ (an $A_2$), while the roots of $N(A_1^{24})$ are pairwise orthogonal or opposite. So $N$ is one of the other 22 Niemeier lattices
+\cite{Nie,CS}. Its root system has rank 24, all its components have the same Coxeter number $h$, and $|\Phi(N)|=24h$.
+
+\textbf{The identity.} For an irreducible simply laced root system $R$ of rank $n$ and Coxeter number $h_R$, the matrix
+$\sum_{\alpha\in R}\alpha\alpha^T$ is invariant under the Weyl group, which acts irreducibly, so it is a multiple of the identity on the span of
+$R$; its trace is $2|R|=2nh_R$, so $\sum_{\alpha\in R}(\alpha\cdot x)^2=2h_R|x|^2$. The components of $\Phi(N)$ are orthogonal and span
+$N\otimes\R$, so $\sum_{\alpha\in\Phi(N)}(\alpha\cdot x)^2=2h|x|^2$. With $m_\alpha=(\alpha\cdot t_1,\dots,\alpha\cdot t_6)\in\Z^6$ this reads
+\begin{equation}\label{id}\sum_{\alpha\in\Phi(N)}m_\alpha m_\alpha^T=2h\,G_0 .\end{equation}
+
+\textbf{Where $m_\alpha$ lies.} Write $\alpha=\alpha_W+\alpha_T$ with $\alpha_W\in W\otimes\R$ and $\alpha_T\in T_0\otimes\R$. Then
+$|\alpha_T|^2=m_\alpha^TG_0^{-1}m_\alpha\le2$. We have $m_\alpha=0$ if and only if $\alpha\in W$. If $\alpha_W=0$, then
+$\alpha\in(T_0\otimes\Q)\cap N=T_0$ by primitivity, so $\alpha$ is a root $\beta$ of $T_0$, and $m_\beta=G_0b$ where $b$ is the coordinate
+vector of $\beta$. Every other root has $0<m_\alpha^TG_0^{-1}m_\alpha<2$. Put
+\[D=\{m\in\Z^6\setminus0:\ m^TG_0^{-1}m\le2\},\qquad D'=\{m\in\Z^6:\ 0<m^TG_0^{-1}m<2\}.\]
+Both are finite: $|m_k|\le\sqrt{2(G_0)_{kk}}$ by Cauchy--Schwarz. Their sizes are $|D|=696,726,600,564,418$ and $|D'|=666,654,462,474,370$ for
+$\T888,\T999,\T777,\T844,\T822$.
+
+\textbf{The counting bound.} Let $Y$ be a symmetric $6\times6$ matrix with $m^TYm\ge1$ for every $m\in D$ ($Y$ need not be positive
+semidefinite). Every root outside $W$ has $m_\alpha\in D$, so by \eqref{id} their number is at most $\sum_\alpha m_\alpha^TYm_\alpha=2h\tr(YG_0)$.
+With $\tau=\tr(YG_0)$,
+\begin{equation}\label{lp1}|\Phi(W)|\ge 24h-2h\tau=2h(12-\tau).\end{equation}
+The certificates give $\tau=\frac{21}2,11,10,10,10$ for $\T888,\T999,\T777,\T844,\T822$.
+
+\textbf{The refinement.} The roots of $T_0$ have known vectors $m_\beta=G_0b$. Let $R_h=2hG_0-\sum_{\beta\in\Phi(T_0)}m_\beta m_\beta^T$, and
+let $s_h(m)=m^TY_hm$ with $s_h\ge1$ on $D'$. The other roots outside $W$ number $24h-r_0-|\Phi(W)|$, and by \eqref{id} the sum of $s_h$ over them
+is $\langle Y_h,R_h\rangle$. Hence
+\begin{equation}\label{lp2}|\Phi(W)|\ge B_h:=24h-r_0-\langle Y_h,R_h\rangle,\qquad
+\sum_{\alpha\notin W\cup\Phi(T_0)}\bigl(s_h(m_\alpha)-1\bigr)=|\Phi(W)|-B_h .\end{equation}
+Each term of the sum, the \emph{excess} of $\alpha$, is $\ge0$; $\alpha$ and $-\alpha$ have the same excess, and the \emph{pair-excess} counts
+each pair once. For every Coxeter number $h\in\{3,4,5,6,7,8,9,10,12,13,14,16,18,22,25,30,46\}$ there is a certificate $Y_h$ with
+\[B_h=3h+3\ (\T888),\quad 2h+6\ (\T999),\quad 4h+6\ (\T777),\quad 4h+8\ (\T844),\quad 4h+20\ (\T822).\]
+The certificates were found by linear programming and rounded to rationals; the programs check $s_h\ge1$ on all of $D'$ (with equality
+attained) and recompute $B_h$ exactly. Optimality is not needed.
+
+\textbf{The root system of $W$ inside $N$.} $\Phi(W)$ is the disjoint union over the components $C$ of $\Phi(N)$ of $\Phi_C\cap T_0^\perp$. Since
+the roots of $C$ lie in the span of $C$, $\Phi_C\cap T_0^\perp=\Phi_C\cap V_C^\perp$ where $V_C$ is the projection of $T_0\otimes\R$ to that span,
+and this equals $\Phi_C\cap v^\perp$ for a generic $v\in V_C$. It is a parabolic subsystem of $C$: move $v$ into the closed fundamental chamber by
+the Weyl group; a positive root $\alpha=\sum c_i\alpha_i$ ($c_i\ge0$) has $\alpha\cdot v=\sum c_i\,\alpha_i\cdot v$ with all $\alpha_i\cdot v\ge0$, so
+$\alpha\perp v$ if and only if $c_i=0$ whenever $\alpha_i\cdot v>0$, and $\Phi_C\cap v^\perp$ is spanned by the simple roots orthogonal to $v$. For $A_n$ these are
+$\bigoplus A_{s_i-1}$ with $\sum s_i\le n+1$ (groups of equal coordinates of $v$); for $D_n$ they are $D_k\oplus\bigoplus A_{s_i-1}$ with
+$k+\sum s_i\le n$ ($k$ zero coordinates, groups of equal absolute value; $D_2=2A_1$, $D_3=A_3$); for $E_n$ they are the subdiagrams of the Dynkin
+diagram. The programs list, for each of the 22 lattices $N$, every choice of one parabolic subsystem per component with total rank at most a
+given $R$ and at least $B_h$ roots. Below, such a choice is a \emph{survivor}.
+
+\textbf{Components.} Let $C$ be a component of type $A_k$, with roots $e_a-e_b$ ($0\le a,b\le k$). Since $m$ is linear,
+$m_{e_a-e_b}=X_a-X_b$ for points $X_a\in\R^6$, unique up to translation; we put $X_0=0$, so $X_a\in\Z^6$. For $D_n$, with roots $\pm e_a\pm e_b$,
+$m_{\pm e_a\pm e_b}=\pm X_a\pm X_b$ with $X_a=(t_j\cdot e_a)_j\in\frac12\Z^6$. Two roots in different components are orthogonal, so the two roots of
+an $A_2$ of $T_0$ with product $-1$ lie in one component, called $C_0$. A component is \emph{plain} if it contains no root of $T_0$ and no root of
+$W$. For a root $\alpha$ of a plain component and a root $\beta=\sum b_kt_k$ of $T_0$ we have $0=\alpha\cdot\beta=b\cdot m_\alpha$, so
+\[m_\alpha\in P:=\{m\in D':\ b\cdot m=0\text{ for every root }\beta\text{ of }T_0\}.\]
+A plain $A_k$ thus gives $k+1$ points with all differences in $P$. Let $g(k)$ be the least pair-excess of $k+1$ points $0=X_0,\dots,X_k$ with all
+differences in $P$. An $A_k$ contains an $A_j$, and all excesses are $\ge0$, so a plain $A_k$ has pair-excess $\ge g(j)$ for $j\le k$.
+
+\subsection{\texorpdfstring{The entries $\T888$, $\T999$ and $\T822$}{The entries [8 8 8], [9 9 9] and [8 2 2]}}
+\begin{theorem}\label{t1} $m(\T888)=4$, $m(\T999)=4$ and $m(\T822)\ge6$.\end{theorem}
+\begin{proof} By \eqref{lp2} and the survivor lists, the least root rank over the 22 Niemeier lattices is 4, 4 and 6. For $\T999$: at $h=3$,
+$B_3=12$, but in $N(A_2^{12})$ a root subsystem of rank at most 3 has at most 8 roots ($A_2+A_1$); for $h\ge4$, $B_h\ge14>12$, the largest number
+of roots at rank at most 3 ($A_3$). For $\T888$: $B_3=12>8$ and $B_h\ge15>12$ for $h\ge4$. For $\T822$ no subsystem of rank at most 5 reaches
+$B_h=4h+20$ in any $N$. With Proposition \ref{upper} this gives the two values. \end{proof}
+\begin{remark}[A second proof for $\T888$] The bound \eqref{lp1} with $\tau=\frac{21}2$ gives $|\Phi(W)|\ge3h$. At rank at most 3 the only
+survivor is $W_{\rm root}=A_3$ in $N(A_3^8)$, a whole component, with equality in \eqref{lp1}. Then every root outside $W$ has $m^TYm=1$ (is
+\emph{tight}). Any other component $C'$ of type $A_3$ gives four points whose six differences are all tight, that is, three tight vectors with tight
+pairwise differences. There are 54 tight vectors in $D$ and 270 tight triangles, but no such tetrahedron. \end{remark}
+
+\subsection{\texorpdfstring{The entry $\T777$}{The entry [7 7 7]}}
+\begin{theorem}\label{t777} $m(\T777)=6$. The upper bound 6 of \cite{BFGLP} is sharp.\end{theorem}
+\begin{proof} Here $\Phi(T_0)=A_2$, all in $C_0$, $B_h=4h+6$, and $|P|=138$. Below rank 6 there are exactly two survivors, both of rank 5:
+$W_{\rm root}=A_5$, a whole component of $N(A_5^4D_4)$ ($h=6$, $B=30$, so the excess is 0), and $W_{\rm root}=D_5$, a whole component of
+$N(A_7^2D_5^2)$ ($h=8$, $B=38$, $|\Phi(W)|=40$, so the pair-excess is 1).
+
+In the first case, of the other three $A_5$ components at most one is $C_0$, so one is plain, and it gives 6 points with all 15 differences in $P$
+and tight ($s_6=1$). The graph on $0$ and the 24 tight vectors of $P$, with an edge when the difference is a tight vector of $P$, has clique number 4.
+So this case is impossible.
+
+In the second case, of the two $A_7$ components and the other $D_5$ at most one is $C_0$, so an $A_7$ is plain: 8 points with all differences in $P$
+and pair-excess at most 1. The largest such set has 5 points. So rank 5 is impossible, and $m(\T777)\ge6$. Proposition \ref{upper} gives
+equality. \end{proof}
+
+\subsection{\texorpdfstring{The entry $\T844$}{The entry [8 4 4]}}
+\begin{theorem}\label{t844} $m(\T844)=8$.\end{theorem}
+The proof has two steps: rank at most 6, then rank 7.
+\begin{proof} Here $\Phi(T_0)=A_2+A_1$: roots $u,v$ with $u\cdot v=-1$ and $w$ orthogonal to both, $B_h=4h+8$, and $|P|=56$. The $A_2$ lies in $C_0$; the
+component holding $w$ is $C_1$ ($C_1=C_0$ is allowed). Every other component that contains no root of $W$ is plain. The exact inputs, computed at
+each of $h=4,6,7,8,10,12$:
+\[g(1),\dots,g(5)=0,0,0,2,3,\qquad g(6)>8\ \text{(no 7 points with pair-excess at most 8)}.\]
+For $D_n$: at $h=10$ no plain $D_6$ has pair-excess at most 6; at $h=8$ no plain $D_5$ has pair-excess at most 1 (this also follows from
+$g(4)=2$, since each pair of $D_5$ lies in half of the 16 subsystems $\{\varepsilon_ae_a-\varepsilon_be_b\}$ of type $A_4$, which gives pair-excess at
+least $2g(4)$). For $E_6$: the Weyl group is transitive on roots, and averaging over the conjugates of an $A_5$ (15 of the 36 pairs) gives a
+plain $E_6$ pair-excess at least $\frac{36}{15}g(5)=7.2$.
+
+\textbf{Step 1: rank at most 6.} Below rank 7 the survivors are the following, with the pair-excess $|\Phi(W)|-B_h$ halved.
+
+\emph{Rank 5.} Only $D_5$, a whole component of $N(A_7^2D_5^2)$, with pair-excess 0. Of the two $A_7$ and the other $D_5$, $C_0$ and $C_1$
+take at most two, so one is plain: an $A_7$ (pair-excess $>8$) or a $D_5$ ($>1$). Impossible.
+
+\emph{$h=4$, $N(A_3^8)$:} $W_{\rm root}=2A_3$, two whole components, pair-excess 0. An $A_3$ contains no $A_2+A_1$, so $C_1\ne C_0$, and the
+other four components are plain. All roots outside $W$ and $\Phi(T_0)$ are tight. For each component let its pair-Gram be
+$\sum_{a<b}(X_a-X_b)(X_a-X_b)^T$; by \eqref{id} the six pair-Grams sum to $4G_0$. We enumerated every possible $C_0$ (an $A_3$ containing the
+$A_2$, with its other roots tight and orthogonal to $w$), $C_1$ (containing $w$, other roots tight and orthogonal to $u,v$) and plain component (all
+roots tight, in $P$): they give 3, 6 and 1 distinct pair-Grams. No choice sums to $4G_0$. Impossible. (A stronger statement also holds: the linear program with these pair-Grams as
+columns is infeasible. A separate program, not part of this release, checked this by enumerating its vertices.)
+
+\emph{$h=6$, $N(A_5^4D_4)$:} $W_{\rm root}=A_5+A_1$ (32 roots), pair-excess 0; the $A_5$ is a whole $A_5$ component. If any other $A_5$ is plain,
+$g(5)=3>0$. Otherwise the other three $A_5$ are $C_0$, $C_1$ and the component $X$ holding the $A_1$ of $W$, all different (if the $A_1$ lies in
+$D_4$, one $A_5$ is plain). In $X$ the root $e_a-e_b$ of $W$ gives $X_a=X_b$, so $X$ yields 5 distinct points with all differences in $P$:
+$g(4)=2>0$. Impossible.
+
+\emph{$h=7$, $N(A_6^4)$:} $W_{\rm root}=A_6$ (42), pair-excess 3. One of the other three $A_6$ is plain: $g(6)>8$.
+
+\emph{$h=8$, $N(A_7^2D_5^2)$:} $W_{\rm root}=A_6$ inside an $A_7$, or $D_5+A_1$ with $D_5$ a whole component; 42 roots, pair-excess 1. For $A_6$
+in $A_7$: of the other $A_7$ and the two $D_5$ one is plain ($>8$ or $>1$). For $D_5+A_1$: if one of the other three components is plain we are done.
+Otherwise $C_0$, $C_1$ and the component $X$ holding the $A_1$ are the three other components. If $X$ is an $A_7$, its 7 distinct points give a plain
+$A_6$: $>8$. If $X$ is the other $D_5$, with the root $e_a-e_b$ in $W$, then an $A_4$ of the form $\{\varepsilon_ce_c-\varepsilon_de_d\}$ with
+$\varepsilon_a\ne\varepsilon_b$ avoids $\pm(e_a-e_b)$ and is plain: $g(4)=2>1$. Impossible.
+
+\emph{$h=10$, $N(A_9^2D_6)$:} $W_{\rm root}=D_6$ (60), pair-excess 6. The roots of $T_0$ lie in the two $A_9$. If $C_1\ne C_0$, the 8 points of
+$C_1$ outside $w$ give a plain $A_7$; if $C_1=C_0$, the other $A_9$ is plain. Either way $>8$. \emph{$N(D_6^4)$:} $W_{\rm root}=D_6$, pair-excess 6,
+and one of the other three $D_6$ is plain: $>6$. Impossible.
+
+\emph{$h=12$, $N(A_{11}D_7E_6)$:} $W_{\rm root}=E_6$ (72, pair-excess 8) or $D_6$ inside $D_7$ (60, pair-excess 2). In the second case $D_7$ holds no
+root of $T_0$, since no root of $D_7$ is orthogonal to its $D_6$. Look at the $A_{11}$, with 12 points. If it is plain, or holds only the $A_2$ (9
+points remain), or only $w$ (10 remain), or both (3+2 points used, 7 remain), the remaining points give a plain $A_6$ or larger: $>8$, more than either
+budget. \emph{$N(E_6^4)$:} $W_{\rm root}=E_6$, pair-excess 8. If $C_1\ne C_0$, one $E_6$ is plain ($\ge7.2$) and the roots of $C_1$ orthogonal to $w$
+form a plain $A_5$ ($\ge3$): total $\ge10.2>8$. If $C_1=C_0$, two $E_6$ are plain: $\ge14.4$. Impossible.
+
+Every other Niemeier lattice has no survivor below rank 7. So $\rk W_{\rm root}\ge7$.
+
+\textbf{Step 2: rank 7.} For a component $C$ let $Z_C$ be the set of roots of $C$ orthogonal to the roots of $T_0$ that lie in $C$. Then
+$\Phi(W)\cap C=Z_C\cap V_C^\perp$ is a parabolic subsystem of $Z_C$ (the same argument), the roots of $Z_C$ outside $W$ lie in $P$, and the other roots of
+$C$ outside $W\cup\Phi(T_0)$ have excess $\ge0$. The A2 of $T_0$ uses 3 points of an $A_n$ and 3 coordinates of a $D_n$, the $A_1$ uses 2 points or 2
+coordinates, and
+\[\begin{array}{llll}
+&C_0&C_1&C_0=C_1\\ A_n&A_{n-3}&A_{n-2}&A_{n-5}\\ D_n&D_{n-3}&A_1+D_{n-2}&A_1+D_{n-5}\\ E_6&2A_2&A_5&A_2\\ E_7&A_5&D_6&A_3\\ E_8&E_6&E_7&A_5
+\end{array}\]
+are the types of $Z_C$; a plain component has $Z_C=C$. On $P$ all excesses are integers, at every $h$. Let $\mathrm{lb}$ be a lower bound for the pair-excess
+of the roots of $Z_C$ outside $W$, given the $W$-part:
+\begin{itemize}\itemsep1pt
+\item $Z_C=A_k$: the $W$-part is a partition of the $k+1$ points into blocks of equal points. With $p$ blocks, one point per block is a plain configuration:
+$\mathrm{lb}=g(p-1)$.
+\item $Z_C=D_k$: the $W$-part is a class of $z$ zero coordinates ($D_z$) and classes of coordinates equal up to sign ($A_{s-1}$ for a class of size
+$s$). With $c$ classes, one coordinate per class is a plain $D$-configuration: $\ge g_D(c)$, where $g_D(c)$ is the least pair-excess of $c$ points
+$X_a\in\frac12\Z^6$ with all $\pm X_a\pm X_b\in P$. Also the subsystem $\{\varepsilon_ae_a-\varepsilon_be_b\}$ of type $A_{k-1}$, with signs chosen so
+that the points $\varepsilon_aX_a$ are as distinct as possible, has $p=[z>0]+\sum_{\rm classes}(2\text{ if }s\ge2\text{, else }1)$ distinct points:
+$\ge g(p-1)$. $\mathrm{lb}$ is the larger of the two.
+\item $Z_C=E_6$ with empty $W$-part: averaging over the 36 subsystems $A_5$ and the 27 subsystems $D_5$ (each root lies in 15 of each kind) gives
+$\mathrm{lb}=\lceil\max(\frac{36}{15}g(5),\frac{27}{15}g_D(5))\rceil$. With $W$-part $A_1=\{\pm\alpha\}$: the 21 $A_5$ and the 12 $D_5$ that avoid $\alpha$
+have no root of $W$, and every other root lies in at most 9 and 8 of them, so $\mathrm{lb}=\lceil\max(\frac{21}{9}g(5),\frac{12}{8}g_D(5))\rceil$.
+$Z_C=E_7$ and $Z_C=E_8$ with empty $W$-part: $\lceil\frac{63}{28}g(7)\rceil$ and $\lceil\frac{120}{36}g(8)\rceil$ (averaging over an $A_7$, an $A_8$; the
+Weyl group is transitive on roots). Every other $W$-part of an $E$-component: $\mathrm{lb}=0$.
+\end{itemize}
+The exact values, the same at every one of the 17 Coxeter numbers, are
+\[g(0),\dots,g(10)=0,0,0,0,2,3,9,16,26,40,56,\qquad g_D(0),\dots,g_D(6)=0,0,0,0,6,12,20,\]
+and there are no 12 points (no 7 coordinates) with all differences (all $\pm X_a\pm X_b$) in $P$; so $\mathrm{lb}=\infty$ beyond. This gives
+$\mathrm{lb}=22$ and $18$ for $E_6$, $36$ for $E_7$, $87$ for $E_8$. By \eqref{lp2} a rank-7 root system of $W$ requires
+\[\sum_C\Bigl(\tfrac12|\Phi(W)\cap C|-\mathrm{lb}_C\Bigr)\ge 2h+4 .\]
+We enumerated all 22 Niemeier lattices, every placement of $C_0$ and $C_1$ ($C_0=C_1$ allowed) and every parabolic $W$-part of every $Z_C$. Exactly four
+choices of total rank 7 survive, all at $h=3$ and $h=4$: in $N(A_2^{12})$, $W_{\rm root}=3A_2+A_1$ (three whole $A_2$, the $A_1$ in a component without roots of $T_0$;
+slack 0); in $N(A_3^8)$, $2A_3+A_1$ with the $A_1$ in a component without roots of $T_0$ (slack 1), $2A_3+A_1$ with the $A_1$ in $C_1$ (slack 1), and $A_3+2A_2$ (slack 0).
+Every lattice with $h\ge5$ is excluded by the bounds; for $N(E_6^4)$ this needs the bound 18 for an $E_6$ with $W$-part $A_1$ (without it a fifth choice
+survives). The same enumeration finds no survivor of rank at most 5 and, at rank 6, only $2A_3$ in $N(A_3^8)$, closed in Step 1.
+
+The four survivors are excluded by a direct search that does not use $g$ or $g_D$. In $N(A_2^{12})$ and $N(A_3^8)$ we list every configuration of a
+component: $n+1$ points whose differences lie in $D'$, in $\{m_\beta\}$ or are 0, each root of $T_0$ used at most once, the $A_2$ of $T_0$ whole or absent,
+orthogonal to the roots of $T_0$ in other components, with pair-excess at most 2. Grouped by role and $W$-pattern, with their pair-Grams, they are
+combined one per component, with total rank 7 and pair-excess within the slack; the slack of any combination is at most 1 ($h=4$: $2A_3+A_1$ gives $13-12$),
+so the bound 2 loses nothing. No combination has pair-Grams summing to $hG_0$ (pattern combinations:
+1 at $h=3$, 3 at $h=4$; integer solutions: 0). As a control the same search at rank 8 and $h=3$ finds 3 solutions, as it must, since the lattice
+$4A_1+2A_2$ of Proposition \ref{upper} exists. (Exact Farkas certificates for the four corresponding linear programs give a second proof of the last step; they were
+checked by two separate programs and are not part of this release.) Hence $\rk W_{\rm root}\ge8$, and Proposition \ref{upper} gives equality. \end{proof}
+
+\section{The table}
+\[\begin{array}{lccl}
+T_S&\text{printed in \cite{BFGLP}}&\text{this paper}&\\\hline
+\T777&1\le r\le6&6&\text{closed; the printed upper bound is sharp}\\
+\T888&1\le r\le4&4&\text{closed}\\
+\T999&1\le r\le5&4&\text{closed}\\
+\T844&1\le r\le10&8&\text{closed}\\
+\T822&\le13&6\le r\le12&\text{open}
+\end{array}\]
+The five control entries $\T707=6$, $\T666=8$, $\T424=11$, $\T505=9$ and $\T{10}{10}{10}=0$ of \cite{BFGLP} are attained by the lattices of
+Section 3.
+
+\section{Prior art}
+We searched INSPIRE for the papers that cite \cite{BFGLP}: on 22 December 2026 there were 15 records; the newest we saw was arXiv:2612.19035. None of them
+completes table 3. A web search for later work on frame lattices of K3$\times$K3 flux vacua and the Kneser--Nishiyama method found nothing newer.
+We did not search the mathematical literature on elliptic fibrations of singular K3 surfaces exhaustively, and we have not yet contacted the
+authors of \cite{BFGLP}. If a reader knows an earlier proof of any of these values, we will credit it.
+
+\section{What this does not say}
+The results concern only the five entries above. They are statements about the least rank of the root sublattice over the genus $\G(T_S)$. In the
+setting of \cite{BFGLP} (M- and F-theory flux vacua on K3$\times$K3 with all complex structure moduli stabilised, tadpole at most 30), this is the
+smallest rank of the non-abelian gauge algebra over the Jacobian elliptic fibrations of $S$. We say nothing about the global form of the gauge group,
+the abelian part, the column of minimal tadpoles, the figure of \cite{BFGLP} that plots the minimal rank against the tadpole, or the tadpole conjecture
+\cite{BBGL} in general. One entry stays open: $\T822\in\{6,\dots,12\}$.
+
+\section*{Programs}
+The programs accompany the paper at
+\begin{center}\url{https://github.com/arhancanli/quantavane-k3k3-gauge-rank}\end{center}
+They need only the Python standard library
+and use integers and fractions in every test. \texttt{python3 check\_all.py} in the folder \texttt{programs} runs five parts (each under a minute; about two minutes in
+total): the lattices of Section 3 and the controls; the lattices $T_0$, the anti-isometry counts, the certificates of \eqref{lp1} and \eqref{lp2},
+the survivor lists and the tetrahedron search; the clique and point-set searches for $\T777$; $g$, the $D_n$ searches and the pair-Gram enumeration
+for $\T844$ below rank 7; and the bounds, the $E_6$ constants, the enumeration and the direct search for rank 7. The certificates are in \texttt{programs/data}. The programs were written from the statements of this paper, separately from the
+programs used to find the results.
+
+\section*{Use of AI tools}
+AI tools were used for assistance in all parts of this work: finding and writing the proof, the programs, the literature search, the internal checks and the text. The author takes responsibility for the content. This is a preprint. It has not been peer reviewed, and nobody outside the project has checked it.
+
+\begin{thebibliography}{9}\itemsep0pt
+\bibitem{BFGLP} A.~P.~Braun, B.~Fraiman, M.~Gra\~na, S.~L\"ust, H.~Parra de Freitas, Tadpoles and gauge symmetries, JHEP 08 (2023) 134, arXiv:2304.06751.
+\bibitem{BBGL} I.~Bena, J.~Bl\aa b\"ack, M.~Gra\~na, S.~L\"ust, The tadpole problem, JHEP 11 (2021) 223, arXiv:2010.10519.
+\bibitem{CS} J.~H.~Conway, N.~J.~A.~Sloane, Sphere Packings, Lattices and Groups, 3rd ed., Springer, 1999, Chapters 16 and 18.
+\bibitem{Kne} M.~Kneser, Klassenzahlen definiter quadratischer Formen, Arch.\ Math.\ 8 (1957) 241--250.
+\bibitem{Nie} H.-V.~Niemeier, Definite quadratische Formen der Dimension 24 und Diskriminante 1, J.\ Number Theory 5 (1973) 142--178.
+\bibitem{Nik} V.~V.~Nikulin, Integral symmetric bilinear forms and some of their applications, Math.\ USSR Izv.\ 14 (1980) 103--167.
+\bibitem{Nis} K.~Nishiyama, The Jacobian fibrations on some K3 surfaces and their Mordell--Weil groups, Japan.\ J.\ Math.\ 22 (1996) 293--347.
+\bibitem{SI} T.~Shioda, H.~Inose, On singular K3 surfaces, in: Complex Analysis and Algebraic Geometry, Iwanami Shoten, Tokyo, and Cambridge Univ.\ Press, 1977, 119--136.
+\end{thebibliography}
+\end{document}

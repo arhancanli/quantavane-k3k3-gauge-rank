@@ -1,0 +1,25 @@
+name: Checks
+on: [push, workflow_dispatch]
+jobs:
+  certificates:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [part1, part2, part3, part4, part5]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: |
+          cd programs
+          python check_all.py ${{ matrix.part }} | tee out.txt
+          ! grep -q FAILED out.txt
+  citation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install cffconvert && cffconvert --validate

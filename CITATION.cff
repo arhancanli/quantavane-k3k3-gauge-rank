@@ -1,0 +1,50 @@
+cff-version: 1.2.0
+message: "If you use these results or the programs, please cite the paper below, together with Braun, Fraiman, Graña, Lüst and Parra de Freitas (arXiv 2304.06751)."
+type: software
+title: "quantavane-k3k3-gauge-rank: programs and certificates"
+authors:
+  - family-names: Canli
+    given-names: Arhan
+    affiliation: Quantavane
+    email: arhan@quantavane.com
+date-released: 2026-12-23
+version: "1.0"
+license:
+  - CC-BY-4.0
+  - MIT
+repository-code: "https://github.com/arhancanli/quantavane-k3k3-gauge-rank"
+preferred-citation:
+  type: unpublished
+  title: "The smallest gauge algebra rank on five attractive K3 surfaces: four entries of a table of K3 x K3 flux vacua settled"
+  authors:
+    - family-names: Canli
+      given-names: Arhan
+      affiliation: Quantavane
+      email: arhan@quantavane.com
+  year: 2026
+  month: 12
+  notes: "Preprint, version 1.0"
+  url: "https://github.com/arhancanli/quantavane-k3k3-gauge-rank"
+references:
+  - type: article
+    title: "Tadpoles and gauge symmetries"
+    authors:
+      - family-names: Braun
+        given-names: Andreas P.
+      - family-names: Fraiman
+        given-names: Bernardo
+      - family-names: Graña
+        given-names: Mariana
+      - family-names: Lüst
+        given-names: Severin
+      - family-names: Parra de Freitas
+        given-names: Héctor
+    year: 2023
+    journal: JHEP
+    volume: 2023
+    issue: 8
+    start: 134
+    doi: "10.1007/JHEP08(2023)134"
+    identifiers:
+      - type: other
+        value: "arXiv:2304.06751"
