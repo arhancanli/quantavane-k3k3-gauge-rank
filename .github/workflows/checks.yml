@@ -16,7 +16,7 @@ jobs:
         run: |
           cd programs
           python check_all.py ${{ matrix.part }} | tee out.txt
-          ! grep -q FAILED out.txt
+          if grep -q FAILED out.txt; then exit 1; fi
           grep -q 'PASSED' out.txt
   citation:
     runs-on: ubuntu-latest
