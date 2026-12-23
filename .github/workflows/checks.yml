@@ -7,15 +7,17 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [part1, part2, part3, part4, part5]
+        part: [part1, part2, part3, part4, part5, part6, part7, part8, part9, part10]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
-      - run: |
+      - shell: bash
+        run: |
           cd programs
           python check_all.py ${{ matrix.part }} | tee out.txt
           ! grep -q FAILED out.txt
+          grep -q 'PASSED' out.txt
   citation:
     runs-on: ubuntu-latest
     steps:

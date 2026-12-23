@@ -10,9 +10,9 @@
 \newcommand{\G}{\mathcal G}\newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}\newcommand{\R}{\mathbb R}
 \newcommand{\rk}{\operatorname{rank}}\newcommand{\tr}{\operatorname{tr}}
 \newcommand{\T}[3]{[#1\,#2\,#3]}
-\title{The smallest gauge algebra rank on five attractive K3 surfaces:\\ four entries of a table of K3$\times$K3 flux vacua settled}
+\title{The smallest gauge algebra rank on five attractive K3 surfaces:\\ four entries of a table of K3$\times$K3 flux vacua settled,\\ the fifth narrowed to 11 or 12}
 \author{Arhan Canli\\[2pt]\small Quantavane\\\small\texttt{arhan@quantavane.com}}
-\date{Preprint, version 1.0, December 2026}
+\date{Preprint, version 1.1, December 2026}
 \begin{document}
 \maketitle\sloppy
 
@@ -22,9 +22,9 @@ listed the smallest rank of the non-abelian gauge algebra for every attractive K
 arXiv:2304.06751). Five entries were left as ranges: $\T777$ between 1 and 6, $\T888$ between 1 and 4, $\T999$ between 1 and 5,
 $\T844$ between 1 and 10, and $\T822$ at most 13. Each entry is the least rank of the root sublattice over a genus of even positive
 definite lattices of rank 18. We prove that the entries for $\T888$ and $\T999$ are 4, the entry for $\T777$ is 6 and the entry for $\T844$ is 8,
-so the published upper bound for $\T777$ is sharp. For the last one we prove $6\le\T822\le12$. The upper bounds come from explicit
+so the published upper bound for $\T777$ is sharp. For the last one we prove $11\le\T822\le12$. The upper bounds come from explicit
 lattices. The lower bounds come from gluing to a fixed lattice of rank 6 inside a Niemeier lattice, an identity for the roots of a
-Niemeier lattice, linear programming certificates in exact arithmetic, and a finite case analysis. All computer steps are exact and are
+Niemeier lattice, linear programming certificates in exact arithmetic, and a finite case analysis; for $\T822$ also exact tables of the least excess of a component that holds roots of the fixed lattice. All computer steps are exact and are
 repeated by short programs that use only the Python standard library.
 \end{abstract}
 
@@ -163,7 +163,7 @@ A plain $A_k$ thus gives $k+1$ points with all differences in $P$. Let $g(k)$ be
 differences in $P$. An $A_k$ contains an $A_j$, and all excesses are $\ge0$, so a plain $A_k$ has pair-excess $\ge g(j)$ for $j\le k$.
 
 \subsection{\texorpdfstring{The entries $\T888$, $\T999$ and $\T822$}{The entries [8 8 8], [9 9 9] and [8 2 2]}}
-\begin{theorem}\label{t1} $m(\T888)=4$, $m(\T999)=4$ and $m(\T822)\ge6$.\end{theorem}
+\begin{theorem}\label{t1} $m(\T888)=4$, $m(\T999)=4$ and $m(\T822)\ge6$ (improved to 11 in Theorem \ref{t822}).\end{theorem}
 \begin{proof} By \eqref{lp2} and the survivor lists, the least root rank over the 22 Niemeier lattices is 4, 4 and 6. For $\T999$: at $h=3$,
 $B_3=12$, but in $N(A_2^{12})$ a root subsystem of rank at most 3 has at most 8 roots ($A_2+A_1$); for $h\ge4$, $B_h\ge14>12$, the largest number
 of roots at rank at most 3 ($A_3$). For $\T888$: $B_3=12>8$ and $B_h\ge15>12$ for $h\ge4$. For $\T822$ no subsystem of rank at most 5 reaches
@@ -187,7 +187,7 @@ In the second case, of the two $A_7$ components and the other $D_5$ at most one 
 and pair-excess at most 1. The largest such set has 5 points. So rank 5 is impossible, and $m(\T777)\ge6$. Proposition \ref{upper} gives
 equality. \end{proof}
 
-\subsection{\texorpdfstring{The entry $\T844$}{The entry [8 4 4]}}
+\subsection{\texorpdfstring{The entry $\T844$}{The entry [8 4 4]}}\label{sec:844}
 \begin{theorem}\label{t844} $m(\T844)=8$.\end{theorem}
 The proof has two steps: rank at most 6, then rank 7.
 \begin{proof} Here $\Phi(T_0)=A_2+A_1$: roots $u,v$ with $u\cdot v=-1$ and $w$ orthogonal to both, $B_h=4h+8$, and $|P|=56$. The $A_2$ lies in $C_0$; the
@@ -279,6 +279,99 @@ so the bound 2 loses nothing. No combination has pair-Grams summing to $hG_0$ (p
 $4A_1+2A_2$ of Proposition \ref{upper} exists. (Exact Farkas certificates for the four corresponding linear programs give a second proof of the last step; they were
 checked by two separate programs and are not part of this release.) Hence $\rk W_{\rm root}\ge8$, and Proposition \ref{upper} gives equality. \end{proof}
 
+\subsection{\texorpdfstring{The entry $\T822$}{The entry [8 2 2]}}\label{sec:822}
+\begin{theorem}\label{t822} $m(\T822)\ge11$. With Proposition \ref{upper}, $m(\T822)\in\{11,12\}$.\end{theorem}
+Here $\Phi(T_0)=2A_2$: the root $t_1$ lies in one $A_2$, called $a$, and $t_3$ in the other, called $b$; $B_h=4h+20$ and $|P|=16$. The component
+holding $a$ is $C_a$ and the one holding $b$ is $C_b$; if they coincide, the component \emph{holds both}. By \eqref{lp2} a root system of $W$ of
+rank $R$ requires
+\begin{equation}\label{need822}\sum_C\Bigl(\tfrac12|\Phi(W)\cap C|-\mathrm{lb}_C\Bigr)\ge 2h+10,\end{equation}
+where $\mathrm{lb}_C$ is a lower bound for the pair-excess of the roots of $C$ outside $W\cup\Phi(T_0)$. Every irreducible root subsystem of a
+component has Coxeter number at most $h$ (subsystems of $A_n$ are of type $A_k$, $k\le n$; of $D_n$ of type $A_k$, $k\le n-1$, or $D_k$, $k\le n$; and the
+largest Coxeter numbers of proper subsystems of $E_6,E_7,E_8$ are $8<12$, $12<18$, $18<30$), so at rank $R\le10$ the system $\Phi(W)$ has at most $Rh/2\le5h$ positive roots; the total pair-excess
+is then at most $3h-10$, and so is the pair-excess of each component. Bounds are only needed up to $3h-10$.
+
+\textbf{Plain components.} The exact values, the same at all 17 Coxeter numbers, are
+\[g(0),\dots,g(5)=0,0,0,2,7,14,\qquad g_D(0),\dots,g_D(4)=0,0,0,2,6,\]
+and there are no 7 points with all differences in $P$ and no 5 coordinates with all $\pm X_a\pm X_b$ in $P$. A plain $A_k$ or $D_k$ with a
+given $W$-part is bounded as in Section \ref{sec:844}: by $g(p-1)$ for $p$ blocks, by $\max(g_D(c),g(p-1))$ for $D_k$, and by $\infty$ beyond the
+tables. For a plain $E_n$ with $W$-part $\Phi_L$, $L$ a set of simple roots (every parabolic subsystem is conjugate to one of these), let $X$ be a
+$W(E_n)$-conjugate of a standard Levi subsystem of type $A_6$, $D_5$, $A_5$, $A_4$, $D_4$ or $A_3$ with $X\cap\Phi_L=\emptyset$. The roots of $X$
+are plain, so an $A_k$ gives $k+1$ distinct points with all differences in $P$ and a $D_k$ gives $k$ such coordinates: the case is impossible for
+$A_6$ and $D_5$, and otherwise $\mathrm{lb}\ge g(5),g(4),g_D(4),g(3)=14,7,6,2$ respectively. The programs compute the full orbits ($E_6$: 36
+$A_5$, 27 $D_5$; $E_7$: 288 $A_6$, 378 $D_5$, $1008+336$ $A_5$; $E_8$: 34560 $A_6$, 7560 $D_5$, 40320 $A_5$, 24192 $A_4$; $D_4$ and $A_3$ are used
+in $E_6$ and $E_7$ only) and take the best $X$ for each of the $2^n$ sets $L$; for 17, 85 and 237 of them the case is impossible.
+
+\textbf{Holders: the centraliser bound.} As in Section \ref{sec:844}, $\Phi(W)\cap C$ is a parabolic subsystem of $Z_C$, the set of roots of $C$
+orthogonal to the roots of $T_0$ in $C$, and the roots of $Z_C$ outside $W$ lie in $P$. Each $A_2$ uses 3 points of an $A_n$ and 3 coordinates of
+a $D_n$, and
+\[\begin{array}{llllll}&A_n&D_n&E_6&E_7&E_8\\ \text{one }A_2&A_{n-3}&D_{n-3}&2A_2&A_5&E_6\\ \text{both}&A_{n-6}&D_{n-6}&A_2&A_2&2A_2\end{array}\]
+are the types of $Z_C$ (the programs check that $W(E_n)$ is transitive on the $A_2$ subsystems, 120, 336 and 1120 of them, and compute the
+centraliser of one $A_2$ and of every pair of orthogonal $A_2$). The plain bounds applied to $Z_C$ give the \emph{centraliser bound}. It does not
+suffice: with it alone, 4 choices survive at rank 9 and 94 at rank 10.
+
+\textbf{Holders: exact tables.} Let $C$ hold $a$, $b$ or both. Write $b_w$ for the coordinate vector of a root $w$ of $T_0$, so that $m_w=G_0b_w$.
+For every root $\alpha$ of $N$ and every root $w$ of $T_0$,
+\begin{equation}\label{mw}b_w\cdot m_\alpha=\alpha\cdot w,\end{equation}
+since $\alpha\cdot w=\sum_kb_{w,k}\,(\alpha\cdot t_k)$. For $\alpha$ in $C$ the right side is computed in the root system $C$ if $w$ lies in $C$,
+and it is 0 if not. A \emph{configuration} of $C$ is an embedding $\varphi$ of the held $A_2$ (or of both) as a root subsystem of $C$ together with
+a linear map $\alpha\mapsto m_\alpha$ on the root lattice of $C$ such that $m_{\varphi(w)}=m_w$ for the held roots $w$, \eqref{mw} holds for every
+root $\alpha$ of $C$ (with $\varphi(w)$ in place of $w$ for the held roots, and with right side 0 for the roots of a non-held $A_2$), and
+$m_\alpha\in D'\cup\{0\}$ for every other root. By Section \ref{sec:lower} the true map is a configuration. The roots with $m_\alpha=0$ form the
+$W$-part; its \emph{pattern} is its rank and its number of positive roots, and the excess of the configuration is $\sum(s_h(m_\alpha)-1)$ over
+the positive roots with $m_\alpha\in D'$. The \emph{holder table} of $C$ lists, for every pattern of rank at most 10, the least excess over all
+configurations if it is at most $3h-10$; a pattern that is not listed cannot occur in \eqref{need822} at rank at most 10. The configurations are
+enumerated exhaustively:
+\begin{itemize}\itemsep1pt
+\item $A_n$: points $X_0=0,X_1,\dots,X_n$ with $m_{e_a-e_b}=X_a-X_b$. By the symmetric group, the held $A_2$ number $j$ is
+$\{e_{3j}-e_{3j+1},e_{3j+1}-e_{3j+2}\}$, and its two simple roots are the images of an ordered simple pair $(x,y)$ of that $A_2$ of $T_0$, all 12
+pairs. When $C$ holds both, all $12\times12$ pairs are used, so both orientations of the second $A_2$ relative to the first occur. The root
+$e_a-e_0$ meets the held $A_2$, so it is not in $W$, and $X_a=m_{e_a-e_0}\in D'$. The \emph{admissible points} of an index $a$ are the $X\in
+D'\subset\Z^6$ that satisfy \eqref{mw} at the roots $e_a-e_0$ and have all differences with the fixed points in $D'$. All free indices ($a\ge3$,
+or $a\ge6$) have the same admissible points; distinct free values have all differences in $P$, and equal free values give the $W$-part.
+\item $D_n$: coordinates $X_a=\frac12(m_{e_a-e_b}+m_{e_a+e_b})\in\frac12\Z^6$ with $m_{\pm e_a\pm e_b}=\pm X_a\pm X_b$. The held $A_2$ lies on
+three coordinates as above (by signed permutations), $2X_0\in m_x+D'$ (the root $e_0+e_1$ meets the held $A_2$, so it lies neither in $W$ nor in $\Phi(T_0)$, and $m_{e_0+e_1}=2X_0-m_x\in D'$), and the admissible points of a free coordinate are the $X\in X_0+D'$
+that satisfy \eqref{mw} and have $X\pm X_j\in D'$ for the fixed coordinates $j$. The sign of a free coordinate may be changed, so free values are
+taken up to sign; a class of $z$ zero coordinates gives $D_z$, a class of $u$ equal values gives $A_{u-1}$ and needs $2X\in P$ when $u\ge2$.
+\item $E_6$, $E_7$: the images of the simple roots, with the held $A_2$ on the simple roots $\alpha_1,\alpha_3$ and all 12 ordered pairs; every
+other root is checked as soon as its support is assigned.
+\end{itemize}
+Tables are used for the holders below (patterns written rank/positive roots:least excess); every other holder gets the centraliser bound.
+{\scriptsize\[\begin{array}{lrrlp{8.3cm}} C&h&3h-10&\text{holds}&\text{table}\\\hline
+A_{5}&6&8&a, b&0/0{:}3, 1/1{:}1, 2/3{:}0\\
+A_{6}&7&11&a, b&0/0{:}7, 1/1{:}3, 2/2{:}2, 2/3{:}1, 3/6{:}0\\
+A_{7}&8&14&a, b&1/1{:}7, 2/2{:}4, 2/3{:}3, 3/4{:}2, 3/6{:}1, 4/10{:}0\\
+A_{9}&10&20&a, b&2/2{:}19, 2/3{:}16, 3/3{:}12, 3/4{:}8, 3/6{:}7, 4/5{:}6, 4/6{:}5, 4/7{:}4, 4/10{:}3, 5/9{:}3, 5/11{:}2, 5/15{:}1, 6/21{:}0\\
+A_{9}&10&20&both&0/0{:}19, 1/1{:}13, 2/2{:}11, 2/3{:}9, 3/6{:}7\\
+A_{11}&12&26&a, b&4/5{:}23, 4/6{:}22, 4/7{:}19, 4/10{:}16, 5/6{:}18, 5/7{:}13, 5/8{:}12, 5/9{:}9, 5/11{:}8, 5/15{:}7, 6/9{:}9, 6/10{:}7, 6/12{:}6, 6/13{:}5, 6/16{:}4, 6/21{:}3, 7/16{:}4, 7/18{:}3, 7/22{:}2, 7/28{:}1, 8/36{:}0\\
+D_{4}&6&8&a, b&0/0{:}1\\
+D_{5}&8&14&a, b&0/0{:}5, 1/1{:}2, 2/2{:}1\\
+D_{6}&10&20&a, b&0/0{:}15, 1/1{:}6, 2/2{:}7, 2/3{:}3, 3/6{:}1\\
+D_{7}&12&26&b&0/0{:}25, 1/1{:}23, 2/2{:}12, 2/3{:}7, 3/3{:}16, 3/6{:}4, 4/12{:}1\\
+D_{8}&14&32&a, b&2/2{:}25, 2/3{:}26, 3/3{:}26, 3/4{:}13, 3/6{:}8, 4/5{:}28, 4/7{:}16, 4/10{:}5, 4/12{:}7, 5/20{:}1\\
+D_{10}&18&44&a, b&4/7{:}38, 4/10{:}32, 4/12{:}25, 5/8{:}39, 5/9{:}22, 5/11{:}15, 5/13{:}26, 5/15{:}10, 5/20{:}15, 6/12{:}43, 6/15{:}28, 6/21{:}7, 6/30{:}7, 7/42{:}1\\
+E_{6}&12&26&a, b&0/0{:}23, 1/1{:}12, 2/2{:}9, 2/3{:}14, 3/4{:}3\\
+E_{7}&18&44&b&2/2{:}33, 2/3{:}25, 3/3{:}43, 3/4{:}17, 3/6{:}19, 4/7{:}11, 4/10{:}5\\
+\end{array}\]}
+For the holders that hold one $A_2$ the tables for $a$ and for $b$ were both computed, except for $D_7$ and $E_7$, and they agree. The tables were
+computed by two independent programs, written separately and exact in integer arithmetic, with the excess limit $3.5h-10$ and rank at most
+11; they agree on every one of the 689 entries that both computed, and the entries above are among them. The holders that only one of the two
+programs completed ($D_7$ and $E_7$ holding $a$, $A_{17}$, $E_7$ and $D_n$ with $n\ge7$ holding both) and the $E_8$ holders, which neither computed, are not used; they get the
+centraliser bound. The release program recomputes the tables above (25 tables with $a$ and $b$ counted separately, 191 entries).
+
+\begin{proof}[Proof of Theorem \ref{t822}] We enumerated all 22 Niemeier lattices, every placement of $a$ and $b$ (in two components, or both in one
+component that can hold both: $A_n$ with $n\ge5$, $D_n$ with $n\ge6$, every $E_n$), and every $W$-pattern of every component, with the holder
+tables where they exist and the bounds above elsewhere. No choice of total rank at most 10 satisfies \eqref{need822}. Hence
+$\rk W_{\rm root}\ge11$. As controls, at rank 12 in $N(A_2^{12})$ the choice $W_{\rm root}=4A_1+4A_2$ survives with slack 0 (the lattice of
+Proposition \ref{upper} exists), and at rank 11 in $N(A_7^2D_5^2)$, with the two $D_5$ as holders, exactly $W_{\rm root}=A_7+A_4$ and
+$A_6+A_5$ survive, each $D_5$ with excess 5. \end{proof}
+
+\textbf{What remains for $\T822=12$.} The same method at rank 11, with tables up to the rank-11 limit $3.5h-10$ for every holder except $E_8$,
+leaves a finite list of combinations of components, patterns and placements, all in $N(A_2^{12})$, $N(A_3^8)$, $N(A_4^6)$, $N(A_5^4D_4)$,
+$N(D_4^6)$ and $N(A_7^2D_5^2)$. Its size depends on how swaps of the two $A_2$ and $W$-types with the same rank, number of roots and bound are
+counted (20 when these are merged, 30 in another of our counts). They are not decided here. This list uses tables that only one of the two programs computed and is not
+checked by the programs of this release. Each combination needs a test at the level of the pair-Grams, as in the last step of Section
+\ref{sec:844}.
+
 \section{The table}
 \[\begin{array}{lccl}
 T_S&\text{printed in \cite{BFGLP}}&\text{this paper}&\\\hline
@@ -286,7 +379,7 @@ T_S&\text{printed in \cite{BFGLP}}&\text{this paper}&\\\hline
 \T888&1\le r\le4&4&\text{closed}\\
 \T999&1\le r\le5&4&\text{closed}\\
 \T844&1\le r\le10&8&\text{closed}\\
-\T822&\le13&6\le r\le12&\text{open}
+\T822&\le13&11\le r\le12&\text{open}
 \end{array}\]
 The five control entries $\T707=6$, $\T666=8$, $\T424=11$, $\T505=9$ and $\T{10}{10}{10}=0$ of \cite{BFGLP} are attained by the lattices of
 Section 3.
@@ -302,16 +395,16 @@ The results concern only the five entries above. They are statements about the l
 setting of \cite{BFGLP} (M- and F-theory flux vacua on K3$\times$K3 with all complex structure moduli stabilised, tadpole at most 30), this is the
 smallest rank of the non-abelian gauge algebra over the Jacobian elliptic fibrations of $S$. We say nothing about the global form of the gauge group,
 the abelian part, the column of minimal tadpoles, the figure of \cite{BFGLP} that plots the minimal rank against the tadpole, or the tadpole conjecture
-\cite{BBGL} in general. One entry stays open: $\T822\in\{6,\dots,12\}$.
+\cite{BBGL} in general. One entry stays open: $\T822\in\{11,12\}$.
 
 \section*{Programs}
 The programs accompany the paper at
 \begin{center}\url{https://github.com/arhancanli/quantavane-k3k3-gauge-rank}\end{center}
 They need only the Python standard library
-and use integers and fractions in every test. \texttt{python3 check\_all.py} in the folder \texttt{programs} runs five parts (each under a minute; about two minutes in
+and use integers and fractions in every test. \texttt{python3 check\_all.py} in the folder \texttt{programs} runs ten parts (each under a minute; about two and a half minutes in
 total): the lattices of Section 3 and the controls; the lattices $T_0$, the anti-isometry counts, the certificates of \eqref{lp1} and \eqref{lp2},
 the survivor lists and the tetrahedron search; the clique and point-set searches for $\T777$; $g$, the $D_n$ searches and the pair-Gram enumeration
-for $\T844$ below rank 7; and the bounds, the $E_6$ constants, the enumeration and the direct search for rank 7. The certificates are in \texttt{programs/data}. The programs were written from the statements of this paper, separately from the
+for $\T844$ below rank 7; the bounds, the $E_6$ constants, the enumeration and the direct search for rank 7; and for $\T822$ the bounds $g$, $g_D$ and the $E$ tables, the holder tables of $A_n$, of $D_n$ and of $E_6,E_7$ (each compared line by line with \texttt{programs/data/hold\_822.txt}), and the enumeration with its controls. The certificates are in \texttt{programs/data}. The programs were written from the statements of this paper, separately from the
 programs used to find the results.
 
 \section*{Use of AI tools}

@@ -5,8 +5,8 @@ https://github.com/arhancanli/quantavane-k3k3-gauge-rank
 Python 3 standard library only, no other package. Every test uses integers and fractions. Floating point is used only to
 choose search ranges in the short-vector enumeration; each range is widened by one on each side and filtered exactly.
 
-    python3 check_all.py              all five parts, about two minutes in total, under 20 MB; last line ALL CHECKS PASSED
-    python3 check_all.py part2        one part (part1 .. part5), each about a minute or less; a failure prints FAILED and the reason
+    python3 check_all.py              all ten parts, about two and a half minutes in total, under 25 MB; last line ALL CHECKS PASSED
+    python3 check_all.py part2        one part (part1 .. part10), each about a minute or less; a failure prints FAILED and the reason
 
 part1  check_upper.py   about 2 s
    For the five lattices data/W_a_b_c.txt and the five controls data/ctrl_W_*.txt: symmetric, even, positive definite (all
@@ -44,5 +44,39 @@ part5  check_844_rank7.py   about 25 s of CPU (about one minute wall-clock)
    N(A3^8); without the E6 bound for a W-part A1 a fifth appears in N(E6^4). Then the direct integer search in N(A2^12) and
    N(A3^8): rank 7 gives 0 solutions; controls: rank 8 at h = 3 gives 3 solutions (it must: 4A1+2A2 exists), rank 6 at
    h = 4 gives 0. With part2 and the paper this proves [8 4 4] >= 8, so [8 4 4] = 8.
+
+Parts 6 to 10 (version 1.1) are in check_822_rank10.py, written from the definitions of Section 4.5 of the paper. They use
+data/hold_822.txt: 25 exact holder tables (K and T lines) and the E tables (E lines). Parts 6 to 9 recompute every line of
+that file and stop with FAILED if one differs; part10 reads it.
+
+part6  check_822_rank10.py part6   about 15 s
+   [8 2 2]: the certificates Y_h (s_h >= 1 on D', B_h = 4h + 20 at all 17 h); |P| = 16 and the excess is integral on P;
+   exact g(0..5) = 0 0 0 2 7 14 (no 7 points with all differences in P) and gD(0..4) = 0 0 0 2 6 (no 5 coordinates) at
+   all 17 h. For E6, E7, E8: the W-orbits of the standard Levi subsystems of type A6, D5, A5, A4 (and D4, A3 in E6 and
+   E7), and for each of the 64, 128, 256 subsets L of simple roots the largest bound given by one of them disjoint from
+   Phi_L (A6 or D5: impossible). Compared with the E lines of the file.
+
+part7  check_822_rank10.py part7   about 10 s
+   Holder tables of A_n by the point model (X_0 = 0, every ordered simple pair of each A2, both orientations of the
+   second A2): A5, A6, A7, A11 holding one A2 (each of the two), A9 holding one A2 or both.
+
+part8  check_822_rank10.py part8   about 8 s
+   Holder tables of D_n by the coordinate model (X_a in (1/2)Z^6): D4, D5, D6, D8, D10 holding one A2 (each of the
+   two) and D7 holding the A2 that contains t_3.
+
+part9  check_822_rank10.py part9   about 13 s
+   W(E_n) is transitive on the A2 subsystems (120, 336, 1120); the centraliser of an A2 is 2A2, A5, E6 and that of two
+   orthogonal A2 is A2, A2, 2A2 in E6, E7, E8. Holder tables of E6 holding one A2 (each) and E7 holding the A2 that
+   contains t_3, by a search over the images of the simple roots.
+
+part10 check_822_rank10.py part10  about 5 s
+       (its rank-11 and rank-12 controls use the tables capped at the rank-10 limit 3h-10; this is enough there, because the
+       D5 holder table already lists all three patterns of its centraliser D2)
+   The enumeration over the 22 Niemeier lattices, every placement of the two A2 of T_0 (in two components or both in
+   one), every W-pattern of every component, with the tables where the file has them and the centraliser bound
+   elsewhere: survivors by rank 1..10 are 0 0 0 0 0 0 0 0 0 0. With part2 and the paper this proves [8 2 2] >= 11.
+   Controls: at rank 12 in N(A2^12) the choice W = 4A1+4A2 (the lattice of part1) survives with slack 0; at rank 11 in
+   N(A7^2 D5^2), with the two D5 as holders, exactly W = A7+A4 and A6+A5 survive (slack 0, each D5 with excess 5).
+   Changing one line of data/hold_822.txt makes part6, 7, 8 or 9 fail.
 
 Times are wall-clock on a loaded laptop. The programs check finite statements; the reductions to them are proved in the paper.

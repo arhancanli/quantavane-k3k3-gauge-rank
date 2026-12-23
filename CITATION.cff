@@ -8,14 +8,14 @@ authors:
     affiliation: Quantavane
     email: arhan@quantavane.com
 date-released: 2026-12-23
-version: "1.0"
+version: "1.1"
 license:
   - CC-BY-4.0
   - MIT
 repository-code: "https://github.com/arhancanli/quantavane-k3k3-gauge-rank"
 preferred-citation:
   type: unpublished
-  title: "The smallest gauge algebra rank on five attractive K3 surfaces: four entries of a table of K3 x K3 flux vacua settled"
+  title: "The smallest gauge algebra rank on five attractive K3 surfaces: four entries of a table of K3 x K3 flux vacua settled, the fifth narrowed to 11 or 12"
   authors:
     - family-names: Canli
       given-names: Arhan
@@ -23,7 +23,7 @@ preferred-citation:
       email: arhan@quantavane.com
   year: 2026
   month: 12
-  notes: "Preprint, version 1.0"
+  notes: "Preprint, version 1.1"
   url: "https://github.com/arhancanli/quantavane-k3k3-gauge-rank"
 references:
   - type: article
